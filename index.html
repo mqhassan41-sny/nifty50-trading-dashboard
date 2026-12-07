@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIFTY 50 AI Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#fff;font-family:Arial,sans-serif;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center}
+h2{font-size:21px;margin:8px 0}
+small{color:#94a3b8}
+.status{color:#22c55e;font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.card{background:#172235;padding:16px;border-radius:12px}
+.value{font-size:22px;font-weight:bold;margin-top:9px}
+.green{color:#22c55e}
+.red{color:#ef4444}
+.chart{background:#172235;border-radius:12px;padding:12px}
+iframe{width:100%;height:390px;border:0}
+.section{margin-top:20px}
+.footer{text-align:center;color:#64748b;margin:25px 0;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div>
+<h2>NIFTY 50 AI BOT</h2>
+<small>Paper Trading Dashboard</small>
+</div>
+<div class="status">● DEMO VIEW</div>
+</header>
+
+<div class="grid">
+<div class="card">
+<small>Market</small>
+<div class="value">NIFTY 50</div>
+</div>
+<div class="card">
+<small>Bot Status</small>
+<div class="value green">Paper Mode</div>
+</div>
+<div class="card">
+<small>Signal</small>
+<div class="value">WAIT</div>
+</div>
+<div class="card">
+<small>Open Position</small>
+<div class="value">None</div>
+</div>
+<div class="card">
+<small>Stop Loss</small>
+<div class="value">--</div>
+</div>
+<div class="card">
+<small>Target</small>
+<div class="value">--</div>
+</div>
+<div class="card">
+<small>Total Profit / Loss</small>
+<div class="value">--</div>
+</div>
+<div class="card">
+<small>Total Trades</small>
+<div class="value">0</div>
+</div>
+</div>
+
+<div class="section chart">
+<h3>NIFTY 50 Chart</h3>
+<iframe src="https://s.tradingview.com/widgetembed/?symbol=NSE%3ANIFTY&interval=5&theme=dark&style=1&locale=en&hide_top_toolbar=false&allow_symbol_change=true&save_image=false&calendar=false" allowfullscreen></iframe>
+</div>
+
+<div class="section card">
+<h3>Trade History</h3>
+<p style="color:#94a3b8">No trade records connected yet.</p>
+</div>
+
+<div class="footer">
+NIFTY 50 AI Paper Trading Dashboard<br>
+Demo display - not a live trading signal
+</div>
+</body>
+</html>
