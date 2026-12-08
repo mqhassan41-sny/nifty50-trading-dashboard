@@ -90,7 +90,7 @@ td,th{padding:9px 5px;text-align:left;border-bottom:1px solid #334155}
 
 <div class="section chart">
 <h3>NIFTY 50 Chart</h3>
-<iframe src="https://s.tradingview.com/widgetembed/?symbol=NSE%3ANIFTY&interval=5&theme=dark&style=1&locale=en&hide_top_toolbar=false&allow_symbol_change=true&save_image=false&calendar=false" allowfullscreen></iframe>
+<div id="niftyChart" style="width:100%; height:400px;"></div>
 </div>
 
 <div class="section card">
@@ -172,6 +172,56 @@ console.log(error);
 
 loadDashboard();
 setInterval(loadDashboard,60000);
+</script>
+
+<script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
+
+<script>
+async function loadNiftyChart() {
+    const container = document.getElementById("niftyChart");
+
+    if (!container || !window.LightweightCharts) return;
+
+    const chart = LightweightCharts.createChart(container, {
+        width: container.clientWidth,
+        height: 400,
+        layout: {
+            background: { color: "#111827" },
+            textColor: "#ffffff"
+        },
+        grid: {
+            vertLines: { color: "#263238" },
+            horzLines: { color: "#263238" }
+        },
+        timeScale: {
+            timeVisible: true,
+            secondsVisible: false
+        }
+    });
+
+    const candlesSeries = chart.addCandlestickSeries();
+
+    try {
+        const response = await fetch("dashboard_data.json?t=" + Date.now());
+        const data = await response.json();
+
+        if (data.candles && data.candles.length > 0) {
+            candlesSeries.setData(data.candles);
+            chart.timeScale().fitContent();
+        } else {
+            container.innerHTML =
+                "Chart data available nahi hai. Bot dobara run karein.";
+        }
+    } catch (error) {
+        container.innerHTML = "Chart data load nahi ho paya.";
+    }
+
+    window.addEventListener("resize", () => {
+        chart.applyOptions({ width: container.clientWidth });
+    });
+}
+
+loadNiftyChart();
 </script>
 
 </body>
