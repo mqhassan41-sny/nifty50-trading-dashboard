@@ -9,6 +9,45 @@
   "total_trades": 7,
   "wins": 4,
   "losses": 3,
+  "win_rate": 57.14,
+  "profit_factor": 2.48,
+  "equity_curve": [
+    {
+      "trade": 1,
+      "pnl": 57.8,
+      "equity": 57.8
+    },
+    {
+      "trade": 2,
+      "pnl": 61.06,
+      "equity": 118.86
+    },
+    {
+      "trade": 3,
+      "pnl": 64.23,
+      "equity": 183.09
+    },
+    {
+      "trade": 4,
+      "pnl": -35.03,
+      "equity": 148.06
+    },
+    {
+      "trade": 5,
+      "pnl": 69.63,
+      "equity": 217.69
+    },
+    {
+      "trade": 6,
+      "pnl": -33.25,
+      "equity": 184.44
+    },
+    {
+      "trade": 7,
+      "pnl": -33.73,
+      "equity": 150.71
+    }
+  ],
   "trade_history": [
     {
       "type": "BUY",
