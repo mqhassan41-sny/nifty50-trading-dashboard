@@ -1,0 +1,63 @@
+{
+  "market": "NIFTY 50",
+  "bot_status": "Paper Mode",
+  "signal": "SELL",
+  "open_position": "None",
+  "stop_loss": null,
+  "target": null,
+  "total_pnl": 150.71,
+  "total_trades": 7,
+  "wins": 4,
+  "losses": 3,
+  "trade_history": [
+    {
+      "type": "BUY",
+      "entry": 25912.9,
+      "exit": 25970.7,
+      "pnl_points": 57.8,
+      "reason": "Target"
+    },
+    {
+      "type": "BUY",
+      "entry": 25970.75,
+      "exit": 26031.81,
+      "pnl_points": 61.06,
+      "reason": "Target"
+    },
+    {
+      "type": "BUY",
+      "entry": 26050.05,
+      "exit": 26114.28,
+      "pnl_points": 64.23,
+      "reason": "Target"
+    },
+    {
+      "type": "BUY",
+      "entry": 26097.7,
+      "exit": 26062.67,
+      "pnl_points": -35.03,
+      "reason": "Stop Loss"
+    },
+    {
+      "type": "BUY",
+      "entry": 26062.1,
+      "exit": 26131.73,
+      "pnl_points": 69.63,
+      "reason": "Target"
+    },
+    {
+      "type": "SELL",
+      "entry": 26020.25,
+      "exit": 26053.5,
+      "pnl_points": -33.25,
+      "reason": "Stop Loss"
+    },
+    {
+      "type": "SELL",
+      "entry": 26023.15,
+      "exit": 26056.88,
+      "pnl_points": -33.73,
+      "reason": "Stop Loss"
+    }
+  ]
+}
