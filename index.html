@@ -86,6 +86,21 @@ td,th{padding:9px 5px;text-align:left;border-bottom:1px solid #334155}
 <small>Losses</small>
 <div class="value red" id="losses">0</div>
 </div>
+
+<div class="card">
+    <small>Win Rate</small>
+    <div class="value green" id="winRate">0%</div>
+</div>
+
+<div class="card">
+    <small>Profit Factor</small>
+    <div class="value" id="profitFactor">0</div>
+</div>
+
+
+<div class="section">
+    <h3>Equity Curve</h3>
+    <canvas id="equityChart" style="width:100%; height:250px;"></canvas>
 </div>
 
 <div class="section chart">
@@ -139,6 +154,53 @@ pnl.className='value '+(Number(data.total_pnl)>=0?'green':'red');
 document.getElementById('trades').textContent=data.total_trades ?? 0;
 document.getElementById('wins').textContent=data.wins ?? 0;
 document.getElementById('losses').textContent=data.losses ?? 0;
+
+document.getElementById('winRate').textContent =
+    (data.win_rate ?? 0) + '%';
+
+document.getElementById('profitFactor').textContent =
+    data.profit_factor ?? 'N/A';
+
+const canvas = document.getElementById('equityChart');
+
+if (canvas) {
+    const ctx = canvas.getContext('2d');
+    const points = data.equity_curve || [];
+
+    const width = canvas.clientWidth;
+    const height = 250;
+
+    canvas.width = width * window.devicePixelRatio;
+    canvas.height = height * window.devicePixelRatio;
+
+    ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+    ctx.clearRect(0, 0, width, height);
+
+    if (points.length > 0) {
+        const values = [0, ...points.map(p => Number(p.equity))];
+        const min = Math.min(...values);
+        const max = Math.max(...values);
+        const range = max - min || 1;
+
+        ctx.beginPath();
+        ctx.strokeStyle = '#22c55e';
+        ctx.lineWidth = 2;
+
+        values.forEach((value, i) => {
+            const x = 10 + i * (width - 20) / Math.max(values.length - 1, 1);
+            const y = height - 15 - ((value - min) / range) * (height - 30);
+
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        });
+
+        ctx.stroke();
+    } else {
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '14px Arial';
+        ctx.fillText('No trade data available', 10, 30);
+    }
+}
 
 const history=document.getElementById('history');
 history.innerHTML='';
