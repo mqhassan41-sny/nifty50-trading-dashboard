@@ -1,10 +1,12 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NIFTY 50 AI Dashboard</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b1220;color:#fff;font-family:Arial,sans-serif;padding:16px}
@@ -18,14 +20,15 @@ small{color:#94a3b8}
 .green{color:#22c55e}
 .red{color:#ef4444}
 .chart{background:#172235;border-radius:12px;padding:12px}
-iframe{width:100%;height:390px;border:0}
 .section{margin-top:20px}
 .footer{text-align:center;color:#64748b;margin:25px 0;font-size:12px}
 table{width:100%;border-collapse:collapse;font-size:12px}
 td,th{padding:9px 5px;text-align:left;border-bottom:1px solid #334155}
 .table-wrap{overflow-x:auto}
+#equityChart{width:100%;height:250px}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -33,10 +36,12 @@ td,th{padding:9px 5px;text-align:left;border-bottom:1px solid #334155}
 <h2>NIFTY 50 AI BOT</h2>
 <small>Paper Trading Dashboard</small>
 </div>
-<div class="status">● DEMO VIEW</div>
+<div class="status">● PAPER MODE</div>
 </header>
 
+<!-- Overall Performance -->
 <div class="grid">
+
 <div class="card">
 <small>Market</small>
 <div class="value">NIFTY 50</div>
@@ -88,26 +93,63 @@ td,th{padding:9px 5px;text-align:left;border-bottom:1px solid #334155}
 </div>
 
 <div class="card">
-    <small>Win Rate</small>
-    <div class="value green" id="winRate">0%</div>
+<small>Win Rate</small>
+<div class="value green" id="winRate">0%</div>
 </div>
 
 <div class="card">
-    <small>Profit Factor</small>
-    <div class="value" id="profitFactor">0</div>
+<small>Profit Factor</small>
+<div class="value" id="profitFactor">N/A</div>
 </div>
 
-
-<div class="section">
-    <h3>Equity Curve</h3>
-    <canvas id="equityChart" style="width:100%; height:250px;"></canvas>
 </div>
 
+<!-- Daily Performance Report -->
+<div class="section card">
+<h3>Daily Performance Report</h3>
+<small>Date (India): <span id="dailyDate">--</span></small>
+
+<div class="grid">
+<div class="card">
+<small>Today's Trades</small>
+<div class="value" id="dailyTrades">0</div>
+</div>
+
+<div class="card">
+<small>Today's Wins</small>
+<div class="value green" id="dailyWins">0</div>
+</div>
+
+<div class="card">
+<small>Today's Losses</small>
+<div class="value red" id="dailyLosses">0</div>
+</div>
+
+<div class="card">
+<small>Today's Profit / Loss</small>
+<div class="value" id="dailyPnl">0</div>
+</div>
+
+<div class="card">
+<small>Today's Win Rate</small>
+<div class="value green" id="dailyWinRate">0%</div>
+</div>
+</div>
+</div>
+
+<!-- Equity Curve -->
+<div class="section card">
+<h3>Equity Curve</h3>
+<canvas id="equityChart"></canvas>
+</div>
+
+<!-- NIFTY Chart -->
 <div class="section chart">
 <h3>NIFTY 50 Chart</h3>
-<div id="niftyChart" style="width:100%; height:400px;"></div>
+<div id="niftyChart" style="width:100%;height:400px;"></div>
 </div>
 
+<!-- Trade History -->
 <div class="section card">
 <h3>Trade History</h3>
 <div class="table-wrap">
@@ -154,60 +196,70 @@ pnl.className='value '+(Number(data.total_pnl)>=0?'green':'red');
 document.getElementById('trades').textContent=data.total_trades ?? 0;
 document.getElementById('wins').textContent=data.wins ?? 0;
 document.getElementById('losses').textContent=data.losses ?? 0;
+document.getElementById('winRate').textContent=(data.win_rate ?? 0)+'%';
+document.getElementById('profitFactor').textContent=data.profit_factor ?? 'N/A';
 
-document.getElementById('winRate').textContent =
-    (data.win_rate ?? 0) + '%';
+// Daily Report
+const daily=data.daily_report || {};
 
-document.getElementById('profitFactor').textContent =
-    data.profit_factor ?? 'N/A';
+document.getElementById('dailyDate').textContent=daily.date || '--';
+document.getElementById('dailyTrades').textContent=daily.total_trades ?? 0;
+document.getElementById('dailyWins').textContent=daily.wins ?? 0;
+document.getElementById('dailyLosses').textContent=daily.losses ?? 0;
+document.getElementById('dailyWinRate').textContent=(daily.win_rate ?? 0)+'%';
 
-const canvas = document.getElementById('equityChart');
+const dailyPnl=document.getElementById('dailyPnl');
+dailyPnl.textContent=daily.total_pnl ?? 0;
+dailyPnl.className='value '+(Number(daily.total_pnl)>=0?'green':'red');
 
-if (canvas) {
-    const ctx = canvas.getContext('2d');
-    const points = data.equity_curve || [];
+// Equity Curve
+const canvas=document.getElementById('equityChart');
 
-    const width = canvas.clientWidth;
-    const height = 250;
+if(canvas){
+const ctx=canvas.getContext('2d');
+const points=data.equity_curve || [];
+const width=canvas.clientWidth;
+const height=250;
 
-    canvas.width = width * window.devicePixelRatio;
-    canvas.height = height * window.devicePixelRatio;
+canvas.width=width*window.devicePixelRatio;
+canvas.height=height*window.devicePixelRatio;
 
-    ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
-    ctx.clearRect(0, 0, width, height);
+ctx.setTransform(window.devicePixelRatio,0,0,window.devicePixelRatio,0,0);
+ctx.clearRect(0,0,width,height);
 
-    if (points.length > 0) {
-        const values = [0, ...points.map(p => Number(p.equity))];
-        const min = Math.min(...values);
-        const max = Math.max(...values);
-        const range = max - min || 1;
+if(points.length>0){
+const values=[0,...points.map(p=>Number(p.equity))];
+const min=Math.min(...values);
+const max=Math.max(...values);
+const range=max-min || 1;
 
-        ctx.beginPath();
-        ctx.strokeStyle = '#22c55e';
-        ctx.lineWidth = 2;
+ctx.beginPath();
+ctx.strokeStyle='#22c55e';
+ctx.lineWidth=2;
 
-        values.forEach((value, i) => {
-            const x = 10 + i * (width - 20) / Math.max(values.length - 1, 1);
-            const y = height - 15 - ((value - min) / range) * (height - 30);
+values.forEach((value,i)=>{
+const x=10+i*(width-20)/Math.max(values.length-1,1);
+const y=height-15-((value-min)/range)*(height-30);
+if(i===0)ctx.moveTo(x,y);
+else ctx.lineTo(x,y);
+});
 
-            if (i === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-        });
-
-        ctx.stroke();
-    } else {
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '14px Arial';
-        ctx.fillText('No trade data available', 10, 30);
-    }
+ctx.stroke();
+}else{
+ctx.fillStyle='#ffffff';
+ctx.font='14px Arial';
+ctx.fillText('No trade data available',10,30);
+}
 }
 
+// Trade History
 const history=document.getElementById('history');
 history.innerHTML='';
 
 if(data.trade_history && data.trade_history.length){
 data.trade_history.slice().reverse().forEach(t=>{
 const tr=document.createElement('tr');
+
 [
 t.type ?? '--',
 t.entry ?? '--',
@@ -219,6 +271,7 @@ const td=document.createElement('td');
 td.textContent=value;
 tr.appendChild(td);
 });
+
 history.appendChild(tr);
 });
 }else{
@@ -239,48 +292,49 @@ setInterval(loadDashboard,60000);
 <script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
 
 <script>
-async function loadNiftyChart() {
-    const container = document.getElementById("niftyChart");
+async function loadNiftyChart(){
+const container=document.getElementById('niftyChart');
 
-    if (!container || !window.LightweightCharts) return;
+if(!container || !window.LightweightCharts)return;
 
-    const chart = LightweightCharts.createChart(container, {
-        width: container.clientWidth,
-        height: 400,
-        layout: {
-            background: { color: "#111827" },
-            textColor: "#ffffff"
-        },
-        grid: {
-            vertLines: { color: "#263238" },
-            horzLines: { color: "#263238" }
-        },
-        timeScale: {
-            timeVisible: true,
-            secondsVisible: false
-        }
-    });
+const chart=LightweightCharts.createChart(container,{
+width:container.clientWidth,
+height:400,
+layout:{
+background:{color:'#111827'},
+textColor:'#ffffff'
+},
+grid:{
+vertLines:{color:'#263238'},
+horzLines:{color:'#263238'}
+},
+timeScale:{
+timeVisible:true,
+secondsVisible:false
+}
+});
 
-    const candlesSeries = chart.addCandlestickSeries();
+const candlesSeries=chart.addCandlestickSeries();
 
-    try {
-        const response = await fetch("dashboard_data.json?t=" + Date.now());
-        const data = await response.json();
+try{
+const response=await fetch('./dashboard_data.json?t='+Date.now());
+if(!response.ok)throw new Error('Chart data unavailable');
 
-        if (data.candles && data.candles.length > 0) {
-            candlesSeries.setData(data.candles);
-            chart.timeScale().fitContent();
-        } else {
-            container.innerHTML =
-                "Chart data available nahi hai. Bot dobara run karein.";
-        }
-    } catch (error) {
-        container.innerHTML = "Chart data load nahi ho paya.";
-    }
+const data=await response.json();
 
-    window.addEventListener("resize", () => {
-        chart.applyOptions({ width: container.clientWidth });
-    });
+if(data.candles && data.candles.length>0){
+candlesSeries.setData(data.candles);
+chart.timeScale().fitContent();
+}else{
+container.innerHTML='Chart data available nahi hai.';
+}
+}catch(error){
+container.innerHTML='Chart data load nahi ho paya.';
+}
+
+window.addEventListener('resize',()=>{
+chart.applyOptions({width:container.clientWidth});
+});
 }
 
 loadNiftyChart();
@@ -288,5 +342,4 @@ loadNiftyChart();
 
 </body>
 </html>
-
 
