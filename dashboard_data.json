@@ -12,12 +12,12 @@
   "win_rate": 50.0,
   "profit_factor": 1.68,
   "daily_report": {
-    "date": "2026-12-10",
-    "total_trades": 2,
-    "wins": 1,
-    "losses": 1,
-    "total_pnl": -11.59,
-    "win_rate": 50.0
+    "date": "2026-12-11",
+    "total_trades": 0,
+    "wins": 0,
+    "losses": 0,
+    "total_pnl": 0,
+    "win_rate": 0
   },
   "equity_curve": [
     {
