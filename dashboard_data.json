@@ -5,19 +5,19 @@
   "open_position": "None",
   "stop_loss": null,
   "target": null,
-  "total_pnl": 113.06,
-  "total_trades": 10,
+  "total_pnl": 72.57,
+  "total_trades": 11,
   "wins": 5,
-  "losses": 5,
-  "win_rate": 50.0,
-  "profit_factor": 1.68,
+  "losses": 6,
+  "win_rate": 45.45,
+  "profit_factor": 1.35,
   "daily_report": {
     "date": "2026-12-11",
-    "total_trades": 0,
+    "total_trades": 1,
     "wins": 0,
-    "losses": 0,
-    "total_pnl": 0,
-    "win_rate": 0
+    "losses": 1,
+    "total_pnl": -40.49,
+    "win_rate": 0.0
   },
   "equity_curve": [
     {
@@ -69,16 +69,14 @@
       "trade": 10,
       "pnl": 27.25,
       "equity": 113.06
+    },
+    {
+      "trade": 11,
+      "pnl": -40.49,
+      "equity": 72.57
     }
   ],
   "trade_history": [
-    {
-      "type": "BUY",
-      "entry": 25912.9,
-      "exit": 25970.7,
-      "pnl_points": 57.8,
-      "reason": "Target"
-    },
     {
       "type": "BUY",
       "entry": 25970.75,
@@ -141,44 +139,16 @@
       "exit": 25739.2,
       "pnl_points": 27.25,
       "reason": "Square Off"
+    },
+    {
+      "type": "SELL",
+      "entry": 25637.55,
+      "exit": 25678.04,
+      "pnl_points": -40.49,
+      "reason": "Stop Loss"
     }
   ],
   "candles": [
-    {
-      "time": 1796615100,
-      "open": 25726.9,
-      "high": 25779.55,
-      "low": 25689.2,
-      "close": 25772.1
-    },
-    {
-      "time": 1796615400,
-      "open": 25772.05,
-      "high": 25788.95,
-      "low": 25735.0,
-      "close": 25745.3
-    },
-    {
-      "time": 1796615700,
-      "open": 25746.1,
-      "high": 25754.75,
-      "low": 25721.1,
-      "close": 25721.75
-    },
-    {
-      "time": 1796616000,
-      "open": 25721.95,
-      "high": 25777.1,
-      "low": 25721.05,
-      "close": 25776.85
-    },
-    {
-      "time": 1796616300,
-      "open": 25776.05,
-      "high": 25792.25,
-      "low": 25770.4,
-      "close": 25788.45
-    },
     {
       "time": 1796616600,
       "open": 25788.8,
@@ -2243,6 +2213,41 @@
       "high": 25737.7,
       "low": 25704.45,
       "close": 25722.45
+    },
+    {
+      "time": 1796960700,
+      "open": 25590.35,
+      "high": 25645.75,
+      "low": 25551.55,
+      "close": 25637.4
+    },
+    {
+      "time": 1796961000,
+      "open": 25637.55,
+      "high": 25670.2,
+      "low": 25619.3,
+      "close": 25625.25
+    },
+    {
+      "time": 1796961300,
+      "open": 25625.0,
+      "high": 25680.35,
+      "low": 25617.75,
+      "close": 25667.95
+    },
+    {
+      "time": 1796961600,
+      "open": 25667.5,
+      "high": 25724.75,
+      "low": 25664.45,
+      "close": 25692.05
+    },
+    {
+      "time": 1796961900,
+      "open": 25695.35,
+      "high": 25695.35,
+      "low": 25695.35,
+      "close": 25695.35
     }
   ]
 }
