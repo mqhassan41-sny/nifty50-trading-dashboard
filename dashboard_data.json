@@ -1,29 +1,23 @@
 {
   "market": "NIFTY 50",
   "bot_status": "Paper Mode",
-  "signal": "SELL",
-  "open_position": {
-    "Type": "SELL",
-    "Entry_Time": "2026-12-17T09:40:00+05:30",
-    "Entry": 25541.94921875,
-    "Stop_Loss": 25587.294143403185,
-    "Target": 25451.25936944363
-  },
-  "stop_loss": 25587.29,
-  "target": 25451.26,
-  "total_pnl": 118.27,
-  "total_trades": 25,
+  "signal": "BUY",
+  "open_position": "None",
+  "stop_loss": null,
+  "target": null,
+  "total_pnl": 72.93,
+  "total_trades": 26,
   "wins": 10,
-  "losses": 15,
-  "win_rate": 40.0,
-  "profit_factor": 1.23,
+  "losses": 16,
+  "win_rate": 38.46,
+  "profit_factor": 1.13,
   "daily_report": {
     "date": "2026-12-17",
-    "total_trades": 2,
+    "total_trades": 3,
     "wins": 1,
-    "losses": 1,
-    "total_pnl": 42.7,
-    "win_rate": 50.0
+    "losses": 2,
+    "total_pnl": -2.64,
+    "win_rate": 33.33
   },
   "equity_curve": [
     {
@@ -150,16 +144,14 @@
       "trade": 25,
       "pnl": 77.01,
       "equity": 118.27
+    },
+    {
+      "trade": 26,
+      "pnl": -45.34,
+      "equity": 72.93
     }
   ],
   "trade_history": [
-    {
-      "type": "BUY",
-      "entry": 25943.5,
-      "exit": 25914.07,
-      "pnl_points": -29.43,
-      "reason": "Stop Loss"
-    },
     {
       "type": "SELL",
       "entry": 25888.2,
@@ -222,58 +214,16 @@
       "exit": 25473.24,
       "pnl_points": 77.01,
       "reason": "Target"
+    },
+    {
+      "type": "SELL",
+      "entry": 25541.95,
+      "exit": 25587.29,
+      "pnl_points": -45.34,
+      "reason": "Stop Loss"
     }
   ],
   "candles": [
-    {
-      "time": 1796964900,
-      "open": 25679.25,
-      "high": 25687.4,
-      "low": 25669.2,
-      "close": 25671.5
-    },
-    {
-      "time": 1796965200,
-      "open": 25671.5,
-      "high": 25685.65,
-      "low": 25656.9,
-      "close": 25660.35
-    },
-    {
-      "time": 1796965500,
-      "open": 25660.0,
-      "high": 25669.3,
-      "low": 25646.35,
-      "close": 25660.65
-    },
-    {
-      "time": 1796965800,
-      "open": 25660.15,
-      "high": 25668.0,
-      "low": 25646.9,
-      "close": 25646.9
-    },
-    {
-      "time": 1796966100,
-      "open": 25646.85,
-      "high": 25647.35,
-      "low": 25633.45,
-      "close": 25639.0
-    },
-    {
-      "time": 1796966400,
-      "open": 25639.05,
-      "high": 25658.15,
-      "low": 25633.0,
-      "close": 25642.45
-    },
-    {
-      "time": 1796966700,
-      "open": 25642.3,
-      "high": 25683.5,
-      "low": 25640.25,
-      "close": 25671.1
-    },
     {
       "time": 1796967000,
       "open": 25670.8,
@@ -2322,8 +2272,57 @@
       "time": 1797483000,
       "open": 25559.55,
       "high": 25566.2,
-      "low": 25544.0,
-      "close": 25544.0
+      "low": 25526.3,
+      "close": 25532.15
+    },
+    {
+      "time": 1797483300,
+      "open": 25532.0,
+      "high": 25562.65,
+      "low": 25531.3,
+      "close": 25560.4
+    },
+    {
+      "time": 1797483600,
+      "open": 25560.3,
+      "high": 25581.85,
+      "low": 25539.15,
+      "close": 25581.35
+    },
+    {
+      "time": 1797483900,
+      "open": 25580.85,
+      "high": 25587.65,
+      "low": 25562.6,
+      "close": 25571.95
+    },
+    {
+      "time": 1797484200,
+      "open": 25571.95,
+      "high": 25595.4,
+      "low": 25565.9,
+      "close": 25593.15
+    },
+    {
+      "time": 1797484500,
+      "open": 25593.0,
+      "high": 25618.5,
+      "low": 25586.3,
+      "close": 25611.7
+    },
+    {
+      "time": 1797484800,
+      "open": 25611.6,
+      "high": 25618.1,
+      "low": 25592.45,
+      "close": 25593.7
+    },
+    {
+      "time": 1797485100,
+      "open": 25598.55,
+      "high": 25604.7,
+      "low": 25573.2,
+      "close": 25577.95
     }
   ]
 }
