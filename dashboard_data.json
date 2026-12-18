@@ -1,7 +1,7 @@
 {
   "market": "NIFTY 50",
   "bot_status": "Paper Mode",
-  "signal": "BUY",
+  "signal": "SELL",
   "open_position": "None",
   "stop_loss": null,
   "target": null,
@@ -229,20 +229,6 @@
     }
   ],
   "candles": [
-    {
-      "time": 1797219900,
-      "open": 25989.15,
-      "high": 26045.05,
-      "low": 25918.9,
-      "close": 25927.15
-    },
-    {
-      "time": 1797220200,
-      "open": 25926.6,
-      "high": 25971.4,
-      "low": 25911.45,
-      "close": 25944.1
-    },
     {
       "time": 1797220500,
       "open": 25944.45,
@@ -2328,6 +2314,20 @@
       "high": 25678.95,
       "low": 25623.5,
       "close": 25662.55
+    },
+    {
+      "time": 1797565500,
+      "open": 25709.6,
+      "high": 25713.8,
+      "low": 25564.25,
+      "close": 25588.3
+    },
+    {
+      "time": 1797565800,
+      "open": 25588.15,
+      "high": 25601.5,
+      "low": 25566.95,
+      "close": 25571.2
     }
   ]
 }
