@@ -12,12 +12,12 @@
   "win_rate": 33.33,
   "profit_factor": 0.97,
   "daily_report": {
-    "date": "2027-01-01",
-    "total_trades": 3,
+    "date": "2027-01-02",
+    "total_trades": 0,
     "wins": 0,
-    "losses": 3,
-    "total_pnl": -95.61,
-    "win_rate": 0.0
+    "losses": 0,
+    "total_pnl": 0,
+    "win_rate": 0
   },
   "equity_curve": [
     {
