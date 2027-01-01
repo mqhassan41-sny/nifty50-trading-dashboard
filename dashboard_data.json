@@ -1,29 +1,29 @@
 {
   "market": "NIFTY 50",
   "bot_status": "Paper Mode",
-  "signal": "BUY",
+  "signal": "SELL",
   "open_position": {
-    "Type": "BUY",
-    "Entry_Time": "2027-01-01T10:30:00+05:30",
-    "Entry": 25275.44921875,
-    "Stop_Loss": 25236.134187533266,
-    "Target": 25354.07928118347
+    "Type": "SELL",
+    "Entry_Time": "2027-01-01T14:05:00+05:30",
+    "Entry": 25257.849609375,
+    "Stop_Loss": 25286.01246328316,
+    "Target": 25201.523901558678
   },
-  "stop_loss": 25236.13,
-  "target": 25354.08,
-  "total_pnl": 49.86,
-  "total_trades": 63,
+  "stop_loss": 25286.01,
+  "target": 25201.52,
+  "total_pnl": -17.59,
+  "total_trades": 65,
   "wins": 22,
-  "losses": 41,
-  "win_rate": 34.92,
-  "profit_factor": 1.04,
+  "losses": 43,
+  "win_rate": 33.85,
+  "profit_factor": 0.99,
   "daily_report": {
     "date": "2027-01-01",
-    "total_trades": 0,
+    "total_trades": 2,
     "wins": 0,
-    "losses": 0,
-    "total_pnl": 0,
-    "win_rate": 0
+    "losses": 2,
+    "total_pnl": -67.45,
+    "win_rate": 0.0
   },
   "equity_curve": [
     {
@@ -340,23 +340,19 @@
       "trade": 63,
       "pnl": 48.65,
       "equity": 49.86
+    },
+    {
+      "trade": 64,
+      "pnl": -39.32,
+      "equity": 10.54
+    },
+    {
+      "trade": 65,
+      "pnl": -28.13,
+      "equity": -17.59
     }
   ],
   "trade_history": [
-    {
-      "type": "BUY",
-      "entry": 25427.6,
-      "exit": 25389.51,
-      "pnl_points": -38.09,
-      "reason": "Stop Loss"
-    },
-    {
-      "type": "SELL",
-      "entry": 25316.25,
-      "exit": 25244.35,
-      "pnl_points": 71.9,
-      "reason": "Target"
-    },
     {
       "type": "SELL",
       "entry": 25261.7,
@@ -412,72 +408,23 @@
       "exit": 25243.0,
       "pnl_points": 48.65,
       "reason": "Square Off"
+    },
+    {
+      "type": "BUY",
+      "entry": 25275.45,
+      "exit": 25236.13,
+      "pnl_points": -39.32,
+      "reason": "Stop Loss"
+    },
+    {
+      "type": "SELL",
+      "entry": 25231.85,
+      "exit": 25259.98,
+      "pnl_points": -28.13,
+      "reason": "Stop Loss"
     }
   ],
   "candles": [
-    {
-      "time": 1798444800,
-      "open": 25314.0,
-      "high": 25318.65,
-      "low": 25300.1,
-      "close": 25312.85
-    },
-    {
-      "time": 1798445100,
-      "open": 25312.25,
-      "high": 25315.15,
-      "low": 25290.35,
-      "close": 25292.4
-    },
-    {
-      "time": 1798445400,
-      "open": 25290.25,
-      "high": 25308.85,
-      "low": 25286.5,
-      "close": 25308.8
-    },
-    {
-      "time": 1798445700,
-      "open": 25307.4,
-      "high": 25317.15,
-      "low": 25306.15,
-      "close": 25310.3
-    },
-    {
-      "time": 1798446000,
-      "open": 25309.3,
-      "high": 25319.35,
-      "low": 25306.05,
-      "close": 25315.65
-    },
-    {
-      "time": 1798446300,
-      "open": 25315.15,
-      "high": 25324.95,
-      "low": 25309.95,
-      "close": 25316.7
-    },
-    {
-      "time": 1798446600,
-      "open": 25315.2,
-      "high": 25319.05,
-      "low": 25301.05,
-      "close": 25313.6
-    },
-    {
-      "time": 1798446900,
-      "open": 25312.4,
-      "high": 25315.85,
-      "low": 25305.8,
-      "close": 25307.7
-    },
-    {
-      "time": 1798447200,
-      "open": 25306.15,
-      "high": 25309.05,
-      "low": 25297.35,
-      "close": 25303.7
-    },
     {
       "time": 1798447500,
       "open": 25304.3,
@@ -2511,9 +2458,72 @@
     {
       "time": 1798790100,
       "open": 25325.35,
-      "high": 25333.9,
+      "high": 25336.1,
       "low": 25324.45,
-      "close": 25333.75
+      "close": 25330.25
+    },
+    {
+      "time": 1798790400,
+      "open": 25330.25,
+      "high": 25332.75,
+      "low": 25277.45,
+      "close": 25285.5
+    },
+    {
+      "time": 1798790700,
+      "open": 25285.5,
+      "high": 25302.0,
+      "low": 25279.85,
+      "close": 25279.85
+    },
+    {
+      "time": 1798791000,
+      "open": 25281.8,
+      "high": 25299.55,
+      "low": 25268.75,
+      "close": 25270.0
+    },
+    {
+      "time": 1798791300,
+      "open": 25270.0,
+      "high": 25272.1,
+      "low": 25226.0,
+      "close": 25233.1
+    },
+    {
+      "time": 1798791600,
+      "open": 25233.0,
+      "high": 25244.1,
+      "low": 25223.45,
+      "close": 25231.7
+    },
+    {
+      "time": 1798791900,
+      "open": 25231.85,
+      "high": 25258.1,
+      "low": 25223.4,
+      "close": 25255.85
+    },
+    {
+      "time": 1798792200,
+      "open": 25255.8,
+      "high": 25264.25,
+      "low": 25250.85,
+      "close": 25258.6
+    },
+    {
+      "time": 1798792500,
+      "open": 25257.85,
+      "high": 25270.8,
+      "low": 25254.95,
+      "close": 25261.55
+    },
+    {
+      "time": 1798792800,
+      "open": 25261.55,
+      "high": 25267.05,
+      "low": 25255.55,
+      "close": 25258.1
     }
   ]
 }
